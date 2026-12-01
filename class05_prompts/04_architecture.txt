@@ -1,0 +1,3 @@
+读取已填写的 docs/PRD.md、docs/workflow.md、design/tool_contracts.json 和 data/agency_policy.md。填写 docs/architecture.md，包含模块图、一次请求的时序、技术选型依据、数据实体、信任边界、工具契约、版本、审计、失败处理和 Eval 策略。
+
+根据当前业务路径选择受控工作流或单 Agent，说明首版复杂度的取舍。写两条 ADR，分别说明运行方式和审批边界。对照契约草案，指出哪些决定由后端负责、哪些内容可由 LLM 生成、何时必须由 Broker 本人决定。本步只修改架构文档。

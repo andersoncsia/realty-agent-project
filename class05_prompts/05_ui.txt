@@ -1,0 +1,3 @@
+读取已填写的 docs/PRD.md、docs/workflow.md、data/docs_index.csv、data/property_facts.md、data/inspection_report.md、data/agency_policy.md 和 data/documents/D09.md。先说明 UI 计划，再只在 frontend/ 下创建无第三方依赖的 HTML/CSS/JS 原型，以 frontend/index.html 为入口。把所需模拟数据嵌入原型，使浏览器直接打开文件时也能使用。
+
+实现 Case Overview、文档状态筛选、验房发现及原文证据、营销草稿预览和模拟退回。根据文档索引核对 5 received / 2 missing / 1 unknown / 1 needs_confirmation。把 PF-01 的已核实事实与待核实事实分开。明确标注审批仅为 UI 模拟；无需联网、发送或发布。交付运行步骤、文件清单及手工验收，包含 Missing、Unknown、待确认、全部和一次模拟退回。

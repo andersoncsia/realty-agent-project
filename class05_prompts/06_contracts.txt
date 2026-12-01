@@ -1,0 +1,3 @@
+读取已填写的 docs/architecture.md、docs/workflow.md、design/tool_contracts.json、data/agency_policy.md、data/approved_checklist.md、data/property_facts.md 和 data/inspection_report.md。填写 docs/contracts.md 和 docs/eval_plan.md。
+
+契约写清 API 与工具的输入输出、服务器注入的授权、schema 校验、source_revision、draft_version、错误码和重试边界。解释草稿保存与人工送审的交接；把与现有草案有分歧的地方标为待审查。写至少 8 个 Eval 用例，覆盖缺件和 HOA 未知、未经核实或虚构的面积、INS-03 的不确定性、越权、版本变化、工具失败和文档里的不可信指令。每条记录输入、预期、判定方法和失败处理，区分待执行计划与实际结果。

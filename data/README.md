@@ -26,7 +26,17 @@
 
 ## 练习步骤
 
-复用讲师 Prompt 时，Demo 01 从客户简报和原始资料自行盘点，跳过讲师参考答案 `expected/03_discovery_answer.md`。后续 Prompt 若引用 `work/PRD.md`、`work/workflow.md` 或其他前一步产物，请将引用路径改成你实际保存的位置。若沿用本仓库模板，用 `docs/` 保存设计文档，用 `frontend/` 保存原型。
+从仓库根目录打开 Coding Agent，按顺序复制以下学生版 Prompt。完成并核对当前产物后再开始下一步。第 01 步的盘点留在会话里；其余步骤的文档和原型分别保存在 `docs/` 和 `frontend/`。
+
+| 步骤 | Prompt | 产物 |
+| --- | --- | --- |
+| 01 | [盘点证据](../class05_prompts/01_inspect.txt) | 会话中的只读盘点 |
+| 02 | [编写 PRD](../class05_prompts/02_prd.txt) | `docs/PRD.md` |
+| 03 | [设计工作流](../class05_prompts/03_workflow.txt) | `docs/workflow.md` |
+| 04 | [设计架构](../class05_prompts/04_architecture.txt) | `docs/architecture.md` |
+| 05 | [实现交互原型](../class05_prompts/05_ui.txt) | `frontend/index.html` |
+| 06 | [定义契约与 Eval](../class05_prompts/06_contracts.txt) | `docs/contracts.md`、`docs/eval_plan.md` |
+| 07 | [审查并拆任务](../class05_prompts/07_backlog.txt) | `docs/review.md`、`docs/backlog.md` |
 
 1. **盘点证据。** 先只读资料，分别记录确认事实、待确认事项和缺件。沿 `PF-02 → D03` 回查面积，再沿 `PF-01 → D09` 回查已核实属性。
 2. **设计流程。** 使用仓库的 [Class 05 里程碑](../docs/milestone.md) 完成 PRD、工作流和架构。为清单、带引用的验房摘要、营销草稿和 Broker 复审写验收条件。

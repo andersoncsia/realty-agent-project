@@ -1,0 +1,3 @@
+读取 discovery/00_client_brief.md、data/agency_policy.md、data/approved_checklist.md、data/docs_index.csv、data/property_facts.md 和 data/inspection_report.md。同一会话中若有第 01 步的盘点，用它定位原始证据。先展示计划，再填写现有模板 docs/PRD.md。
+
+面向 Coordinator、Listing Agent、Marketing 和 Broker。写出问题、目标、首版范围、后续范围、非目标、角色权限、异常处理、指标及未确认假设。分别为清单、验房审阅、Listing Package 和人工审批写一条用户故事和 Given / When / Then 验收条件。引用资料路径和 ID；区分假设基线与实测结果。

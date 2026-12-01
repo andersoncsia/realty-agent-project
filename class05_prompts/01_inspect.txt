@@ -1,0 +1,3 @@
+从仓库根目录对 Anderson Realty 案例做只读盘点，不修改文件。读取 discovery/00_client_brief.md、data/agency_policy.md、data/approved_checklist.md、data/docs_index.csv、data/property_facts.md、data/inspection_report.md，并用 data/documents/D03.md 和 data/documents/D09.md 回查平面图与经纪公司核验记录。
+
+输出输入清单、业务目标、内部角色、首版范围建议、已核实事实、待确认假设与冲突。关键判断引用文件路径和对应 ID。区分文档收到、资料适用性和内容已核实；说明模拟数据和真实 CRM/MLS 的边界。最后列出缺少的证据及下一步建议。将结果留在会话里。
