@@ -35,7 +35,7 @@
 | 03 | [设计工作流](../class05_prompts/03_workflow.txt) | `docs/workflow.md` |
 | 04 | [编写 MVP 技术系统设计](../class05_prompts/04_architecture.txt) | `docs/architecture.md` · 组件、数据库 schema、API 与工具、同步／异步 |
 | 05 | [实现交互原型](../class05_prompts/05_ui.txt) | `frontend/index.html` |
-| 06 | [定义契约与 Eval](../class05_prompts/06_contracts.txt) | `docs/contracts.md`、`docs/eval_plan.md` |
+| 06 | [定义契约与 Eval](../class05_prompts/06_contracts.txt) · [INS-03 走查示例](../docs/eval_worked_example.md) | `docs/contracts.md`、`docs/eval_plan.md` |
 | 07 | [审查并拆任务](../class05_prompts/07_backlog.txt) | `docs/review.md`、`docs/backlog.md` |
 
 1. **盘点证据。** 先只读资料，分别记录确认事实、待确认事项和缺件。沿 `PF-02 → D03` 回查面积，再沿 `PF-01 → D09` 回查已核实属性。
