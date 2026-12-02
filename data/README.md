@@ -33,13 +33,13 @@
 | 01 | [盘点证据](../class05_prompts/01_inspect.txt) | 会话中的只读盘点 |
 | 02 | [编写 PRD](../class05_prompts/02_prd.txt) | `docs/PRD.md` |
 | 03 | [设计工作流](../class05_prompts/03_workflow.txt) | `docs/workflow.md` |
-| 04 | [设计架构](../class05_prompts/04_architecture.txt) | `docs/architecture.md` |
+| 04 | [编写 MVP 技术系统设计](../class05_prompts/04_architecture.txt) | `docs/architecture.md` · 组件、数据库 schema、API 与工具、同步／异步 |
 | 05 | [实现交互原型](../class05_prompts/05_ui.txt) | `frontend/index.html` |
 | 06 | [定义契约与 Eval](../class05_prompts/06_contracts.txt) | `docs/contracts.md`、`docs/eval_plan.md` |
 | 07 | [审查并拆任务](../class05_prompts/07_backlog.txt) | `docs/review.md`、`docs/backlog.md` |
 
 1. **盘点证据。** 先只读资料，分别记录确认事实、待确认事项和缺件。沿 `PF-02 → D03` 回查面积，再沿 `PF-01 → D09` 回查已核实属性。
-2. **设计流程。** 使用仓库的 [Class 05 里程碑](../docs/milestone.md) 完成 PRD、工作流和架构。为清单、带引用的验房摘要、营销草稿和 Broker 复审写验收条件。
+2. **设计流程。** 使用仓库的 [Class 05 里程碑](../docs/milestone.md) 完成 PRD、工作流和[技术设计](../docs/architecture.md)。走查 D09 升版后哪条记录保留历史、API 如何告知待重审、旧决定如何被拒绝。
 3. **做交互原型。** 在 `frontend/` 中用这些资料实现文档筛选、验房原文查看、营销草稿预览以及模拟退回。记录运行步骤。
 4. **验收并拆任务。** 用工具契约草案和你的工作流完成契约、Eval 计划与 Backlog。记录需要澄清的定义，例如保存草稿是否触发正式送审，以及关联来源版本更新后如何重审。
 

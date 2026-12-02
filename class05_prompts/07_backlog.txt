@@ -1,3 +1,5 @@
 读取已填写的 docs/PRD.md、docs/workflow.md、docs/architecture.md、docs/contracts.md、docs/eval_plan.md，以及 design/tool_contracts.json 和 frontend/index.html。先在 docs/review.md 记录冲突、不可验证需求、权限或版本缺口，以及首版范围膨胀。逐条写优先级、文件依据与修正建议。
 
 再填写 docs/backlog.md，拆成 6–8 条能独立演示和验收的任务。每条写明负责人角色、依赖、文件范围、验收条件、测试和优先级。选一个发现，把它改写为具体可验证的任务。区分模拟实现与真实集成，给出进入 Class 06 的 Go / No-Go 和未确认事项。本步只输出审查和 Backlog。
+
+逐项审查数据库约束、API 与工具边界、执行方式是否支持同一条业务路径。走查 D09 更新后哪个记录保留历史、哪个响应通知待重审、旧决定如何被拒绝，并用这些结果定义可验收任务。
