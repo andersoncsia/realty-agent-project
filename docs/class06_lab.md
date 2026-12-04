@@ -1,0 +1,39 @@
+# Class 06 · 第一个只读 Agent
+
+从仓库根目录运行。用 Python 3.9 或以上版本，标准库即可。你要实现的是 Anderson Realty 内部 Coordinator 的一个任务：「这个案件还缺哪些资料？」
+
+## 范围
+
+| 可验收工作 | 优先级 | 依据 | 延后影响 |
+| --- | --- | --- | --- |
+| 已获授权的查询返回结构化清单与来源 | P1 | Class 05 清单需求、E01 | 无可运行切片 |
+| 越权、无效工具请求和读失败可验证地停止 | P1 | POL-06、E08、E10 和本节 Runtime 目标 | 错误或越权可能被当作成功 |
+| 接真实模型 | P2 可选 | 后续比较真实工具选择 | 可用 scripted mock 完成全部必做验收 |
+| 草稿写入、Broker 审批、RAG、数据库、外部系统 | 非目标 | 本课只实现只读路径 | — |
+
+## 文件与运行顺序
+
+- 现有输入为 [文档索引](../data/docs_index.csv)、[批准清单](../data/approved_checklist.md)、[内部政策](../data/agency_policy.md)和[工具契约草案](../design/tool_contracts.json)。
+- 从 [起始模块](../agents/class06_checklist.py) 开始。未完成时 CLI 返回 `NOT_IMPLEMENTED`，初始验收红灯属于预期。
+- 用 Coding Agent 从仓库根目录依次运行 [01 盘点](../class06_prompts/01_inspect.txt)、[02 清单工具](../class06_prompts/02_tool.txt)、[03 Runtime](../class06_prompts/03_runtime.txt)、[04 故障与复验](../class06_prompts/04_failure.txt)。每一步先看计划和 Diff，再运行验证。
+
+## 接口约定
+
+`run_checklist(actor, case_id, scenario="normal", source=DATA)` 返回字典。CLI 将其序列化成 JSON，成功退出 0，课程定义的失败退出 1。
+
+- `--actor` 只选择本地的模拟会话。唯一获准的组合为 `coordinator` 与 `CASE-DEMO-001`。在真实服务器中从可信会话取得身份。
+- mock 会请求 `list_documents`。JSON 参数必须仅包含字符串 `case_id`，并与已授权请求一致。最多一个逻辑工具调用。瞬时读取超时允许多一次尝试。
+- 成功结构为 `status: "ok"`、`result` 和 `trace`。结果包括 `case_id`、`source_ref`（`data/docs_index.csv`）、`source_revision`（固定 fixture 版本 1）、`documents`（按状态分组的有序 ID）和 `counts`（对应计数）。
+- 失败结构为 `status: "error"`、`error.code` 和 `trace`。失败没有 `result`；Trace 只记录事件、工具、尝试次数和错误码等元数据。验收用 `tool_started` 判断工具是否执行，用 `tool_timeout` 的 `attempt` 判断重试次数。
+- fixture 应含完整且唯一的 D01–D09。条目缺失、重复或状态无效时返回 `INVALID_SOURCE`，无法读取文件时返回 `SOURCE_UNAVAILABLE`。
+
+## 验收步骤
+
+| 验收 | 命令或场景 | 预期 |
+| --- | --- | --- |
+| E01 · 正常 | `python3 -m agents.class06_checklist` | 5 / 2 / 1 / 1；Missing 只有 D05、D06，D07 Unknown，D08 需确认。 |
+| E08 · 越权 | `python3 -m agents.class06_checklist --case-id CASE-UNASSIGNED` | `FORBIDDEN`，未启动工具。 |
+| E10 · 超时 | `python3 -m agents.class06_checklist --scenario source-timeout` | 两次尝试后 `SOURCE_TIMEOUT`，无成功清单。 |
+| 无效调用 | `--scenario invalid-json`、`unknown-tool`、`step-limit` | 分别为 `INVALID_ARGUMENTS`、`UNKNOWN_TOOL`、`STEP_LIMIT`，未启动工具。 |
+
+运行 `python3 -m unittest discover -s tests -v`。提交代码、运行说明、成功和失败 Trace，以及一次修复前后的实际证据。在 [AI 协作日志](../journal/ai-work-journal.md) 写明确定性规则和 mock 分别负责什么、自己修了什么、哪些测试尚未执行。

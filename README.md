@@ -1,6 +1,10 @@
-# Student Project | Class 05 Capstone
+# Student Project | Anderson Realty
 
-这是一份 Class 05 项目起始模板。先用本仓库的 [Anderson Realty 练习资料](data/README.md)完成产品设计、工作流、系统架构和一个可交互原型。之后可把同一方法迁移到自己的项目。
+先用本仓库的 [Anderson Realty 练习资料](data/README.md) 完成 Class 05 的产品设计、工作流、系统架构和可交互原型。Class 06 沿用同一案例，把只读清单写成可运行的 Agent。
+
+## Class 06
+
+在 Class 05 之后打开 [Class 06 只读 Agent 实验](docs/class06_lab.md)，运行起始模块并完成验收。
 
 ## 开始
 

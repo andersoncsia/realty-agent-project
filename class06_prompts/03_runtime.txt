@@ -1,0 +1,3 @@
+继续修改 agents/class06_checklist.py。完成 run_checklist 和现有 CLI 的成功路径。使用无网络的 scripted mock 产出一个 list_documents 请求。先核对可信模拟会话的 case 归属，再解析工具 JSON；按工具白名单、参数类型和请求 case 校验。只允许一个逻辑工具调用，执行后返回确定性清单与结构化响应，不编造工具结果。
+
+跑正常案例与跨 case 案例，比较状态和脱敏 Trace。拒绝时不得读取来源。保留失败输出结构与退出码约定；若有尚未完成的故障验收，记录真实测试状态。

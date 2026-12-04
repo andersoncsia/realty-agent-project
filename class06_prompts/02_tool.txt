@@ -1,0 +1,3 @@
+只修改 agents/class06_checklist.py，沿用 tests/test_class06_checklist.py 的既有验收。实现只读 list_documents 的确定性清单投影。读取 data/docs_index.csv，按四种状态列出文档 ID 和计数，保留 case_id、source_ref 和 fixture revision。重复、缺失或无效的 fixture 条目、无法读取的来源都应显式失败。读取前由应用确认可信模拟身份和 case 归属。不要让模型计算状态或从 CSV 泄露备注。
+
+独立调用 list_documents 检查 ID 和计数，再基于清单原文说明 D07 与 D08 的区别。此阶段先完成规则与工具；下一步再接 CLI runtime。
