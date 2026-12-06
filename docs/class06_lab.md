@@ -8,16 +8,40 @@
 | --- | --- | --- | --- |
 | 已获授权的查询返回结构化清单与来源 | P1 | Class 05 清单需求、E01 | 无可运行切片 |
 | 越权、无效工具请求和读失败可验证地停止 | P1 | POL-06、E08、E10 和本节 Runtime 目标 | 错误或越权可能被当作成功 |
-| 接真实模型 | P2 可选 | 后续比较真实工具选择 | 可用 scripted mock 完成全部必做验收 |
-| 草稿写入、Broker 审批、RAG、数据库、外部系统 | 非目标 | 本课只实现只读路径 | — |
+| 双轮离线 Agent Loop | P1 | Demo 03 的工具结果回传目标 | 看不到模型怎样使用工具结果 |
+| 接真实模型 | P2 可选 | 在同一循环中体验真实 API | 离线 mock 可完成全部必做验收 |
+| 草稿写入、Broker 审批、RAG、数据库与业务系统集成 | 非目标 | 本课只实现只读路径 | — |
 
 ## 文件与运行顺序
 
 - 现有输入为 [文档索引](../data/docs_index.csv)、[批准清单](../data/approved_checklist.md)、[内部政策](../data/agency_policy.md)和[工具契约草案](../design/tool_contracts.json)。
 - 从 [起始模块](../agents/class06_checklist.py) 开始。未完成时 CLI 返回 `NOT_IMPLEMENTED`，初始验收红灯属于预期。
-- 用 Coding Agent 从仓库根目录依次运行 [01 盘点](../class06_prompts/01_inspect.txt)、[02 清单工具](../class06_prompts/02_tool.txt)、[03 Runtime](../class06_prompts/03_runtime.txt)、[04 故障与复验](../class06_prompts/04_failure.txt)。每一步先看计划和 Diff，再运行验证。
+- 用 Coding Agent 从仓库根目录依次运行 [01 盘点](../class06_prompts/01_inspect.txt)、[02 清单工具](../class06_prompts/02_tool.txt)、[03 Runtime 与双轮 Agent Loop](../class06_prompts/03_runtime.txt)、[04 故障与复验](../class06_prompts/04_failure.txt)。每一步先看计划和 Diff，再运行验证。
 
-## 接口约定
+## Demo 03 · 将工具结果交回模型
+
+完成清单 CLI 的正常路径后，在自己的学生项目创建 `agents/class06_agent_loop.py`。这个入口复用清单工具和权限检查。Demo 04 仍通过 `agents.class06_checklist` 验证读取超时、非法 JSON 和重试。
+
+1. **第一轮。** 先检查模拟会话的身份和案件归属，再传入用户问题、已授权的案件 ID 和工具契约。让离线 mock 返回一次 `list_documents` 请求。
+2. **执行与回传。** 校验工具名、JSON 参数和参数中的 `case_id`，读取本地清单。将实际工具结果序列化为 `function_call_output`，保留原来的 `call_id`。将原输入、第一轮输出项与这个回传项一起交给第二轮。
+3. **第二轮。** mock 从收到的工具结果中读取 `documents.missing`，返回 `answer.missing_document_ids`。第二轮禁止调用工具，程序核对回答与工具结果一致后停止。
+
+实现后从仓库根目录运行：
+
+```sh
+python3 -B -m agents.class06_agent_loop --mode offline
+python3 -B -m agents.class06_agent_loop --mode offline --case-id CASE-UNASSIGNED
+```
+
+| 场景 | 观察与验收 |
+| --- | --- |
+| 正常案件 | 退出 `0`，Trace 中 `model_turn_started` 有两次，`tool_started` 有一次。回传项的 `call_id` 与第一轮工具请求相同。最终缺件 ID 恰好为 D05、D06。 |
+| 未分配案件 | 退出 `1`，`error.code` 为 `FORBIDDEN`。Trace 没有 `model_turn_started` 或 `tool_started`。 |
+| 验证第二轮确实使用回传 | 在临时副本中修改 CSV 的缺件状态，再跑一遍。第二轮答案应与新的 `documents.missing` 一致。 |
+
+可选的真实模式使用相同的两轮流程。自行接入 Responses API 时，从环境读取 `OPENAI_API_KEY` 和 `OPENAI_MODEL`，只发送课堂合成资料。用实际调用结果登记验证状态。离线模式无需凭据。
+
+## Demo 04 · 清单 CLI 接口约定
 
 `run_checklist(actor, case_id, scenario="normal", source=DATA)` 返回字典。CLI 将其序列化成 JSON，成功退出 0，课程定义的失败退出 1。
 

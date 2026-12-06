@@ -1,3 +1,5 @@
-继续修改 agents/class06_checklist.py。完成 run_checklist 和现有 CLI 的成功路径。使用无网络的 scripted mock 产出一个 list_documents 请求。先核对可信模拟会话的 case 归属，再解析工具 JSON；按工具白名单、参数类型和请求 case 校验。只允许一个逻辑工具调用，执行后返回确定性清单与结构化响应，不编造工具结果。
+读取 docs/class06_lab.md，继续完成 agents/class06_checklist.py 的成功查询与越权拒绝。保留 run_checklist、CLI 参数和原有响应形态，供 Demo 04 演示故障与重试。新增 agents/class06_agent_loop.py，复用案件授权、参数校验和确定性的 list_documents。
 
-跑正常案例与跨 case 案例，比较状态和脱敏 Trace。拒绝时不得读取来源。保留失败输出结构与退出码约定；若有尚未完成的故障验收，记录真实测试状态。
+先实现无需联网的双轮 mock。应用在第一轮前检查可信模拟会话。第一轮把问题、已授权的 case_id 和清单工具契约交给 mock，收到一次 list_documents 的工具请求。校验白名单、JSON 参数与案件归属，执行工具一次，并用原 call_id 追加 function_call_output。将原输入、第一轮输出和实际工具结果一起交给第二轮。第二轮 mock 必须从收到的结果读取缺件 ID，禁止继续调用工具。用程序对照 documents.missing 验证最终的 answer.missing_document_ids。
+
+新增模块支持 --mode offline 和 --case-id。从仓库根目录跑正常案例和 CASE-UNASSIGNED。核对正常 Trace 有两轮模型和一次工具执行，回传使用原 call_id，最终缺件仅 D05 和 D06。越权时退出 1，Trace 中既没有 model_turn_started，也没有 tool_started。保留成功与失败证据。真实模式是可选扩展，只使用合成数据和本机凭据。
