@@ -35,11 +35,20 @@ python3 -B -m agents.class06_agent_loop --mode offline --case-id CASE-UNASSIGNED
 
 | 场景 | 观察与验收 |
 | --- | --- |
-| 正常案件 | 退出 `0`，Trace 中 `model_turn_started` 有两次，`tool_started` 有一次。回传项的 `call_id` 与第一轮工具请求相同。最终缺件 ID 恰好为 D05、D06。 |
+| 正常案件 | 退出 `0`，Trace 中 `model_turn_started` 有两次，`tool_started` 有一次。检查第二轮实际收到的 `function_call_output`。它的 `call_id` 与第一轮请求相同，解码 `output` 后得到实际清单。最终缺件 ID 恰好为 D05、D06。 |
 | 未分配案件 | 退出 `1`，`error.code` 为 `FORBIDDEN`。Trace 没有 `model_turn_started` 或 `tool_started`。 |
 | 验证第二轮确实使用回传 | 在临时副本中修改 CSV 的缺件状态，再跑一遍。第二轮答案应与新的 `documents.missing` 一致。 |
 
-可选的真实模式使用相同的两轮流程。自行接入 Responses API 时，从环境读取 `OPENAI_API_KEY` 和 `OPENAI_MODEL`，只发送课堂合成资料。用实际调用结果登记验证状态。离线模式无需凭据。
+## Demo 03 · 可选的真实 API 验证
+
+完成离线验收后，可以把同一循环接到 OpenAI Responses API。使用自己的本机凭据设置 `OPENAI_API_KEY`。课上实跑使用 `gpt-6-luna`，也可指定账户可用的模型。完成真实模式的实现后，从仓库根目录运行：
+
+```sh
+export OPENAI_MODEL=gpt-6-luna
+python3 -B -m agents.class06_agent_loop --mode live
+```
+
+只发送课堂合成资料。在 AI 协作日志中记录所用模型、两轮调用的实际状态、两处 `call_id` 和最终缺件 ID。若只执行了离线模式，将真实 API 验证记为「待执行」。
 
 ## Demo 04 · 清单 CLI 接口约定
 
@@ -60,4 +69,4 @@ python3 -B -m agents.class06_agent_loop --mode offline --case-id CASE-UNASSIGNED
 | E10 · 超时 | `python3 -m agents.class06_checklist --scenario source-timeout` | 两次尝试后 `SOURCE_TIMEOUT`，无成功清单。 |
 | 无效调用 | `--scenario invalid-json`、`unknown-tool`、`step-limit` | 分别为 `INVALID_ARGUMENTS`、`UNKNOWN_TOOL`、`STEP_LIMIT`，未启动工具。 |
 
-运行 `python3 -m unittest discover -s tests -v`。提交代码、运行说明、成功和失败 Trace，以及一次修复前后的实际证据。在 [AI 协作日志](../journal/ai-work-journal.md) 写明确定性规则和 mock 分别负责什么、自己修了什么、哪些测试尚未执行。
+运行 `python3 -m unittest discover -s tests -v` 验证清单 CLI，再按 Demo 03 的命令验证双轮循环。提交代码、运行说明、成功和失败 Trace，以及一次修复前后的实际证据。在 [AI 协作日志](../journal/ai-work-journal.md) 写明确定性规则和 mock 分别负责什么、自己修了什么、哪些测试尚未执行。
