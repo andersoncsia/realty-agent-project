@@ -1,3 +1,5 @@
-读取已填写的 docs/PRD.md、docs/workflow.md、data/docs_index.csv、data/property_facts.md、data/inspection_report.md、data/agency_policy.md 和 data/documents/D09.md。先说明 UI 计划，再只在 frontend/ 下创建无第三方依赖的 HTML/CSS/JS 原型，以 frontend/index.html 为入口。把所需模拟数据嵌入原型，使浏览器直接打开文件时也能使用。
+读取已填写的 docs/PRD.md、docs/workflow.md、data/docs_index.csv、data/property_facts.md、data/inspection_report.md、data/agency_policy.md 和 data/documents/D09.md。先说明 PRD 中的角色任务如何映射到页面，workflow 的步骤和状态如何映射到按钮、状态和反馈。再只在 frontend/ 下创建无第三方依赖的 HTML/CSS/JS 原型，以 frontend/index.html 为入口。把所需模拟数据嵌入原型，使浏览器直接打开文件时也能使用。
 
-实现 Case Overview、文档状态筛选、验房发现及原文证据、营销草稿预览和模拟退回。根据文档索引核对 5 received / 2 missing / 1 unknown / 1 needs_confirmation。把 PF-01 的已核实事实与待核实事实分开。明确标注审批仅为 UI 模拟；无需联网、发送或发布。交付运行步骤、文件清单及手工验收，包含 Missing、Unknown、待确认、全部和一次模拟退回。
+在 Case Overview 优先呈现案件状态和下一步。提供文档筛选、验房发现及原文入口、营销草稿预览和模拟退回。根据文档索引核对 5 received / 2 missing / 1 unknown / 1 needs_confirmation。营销正文只使用 PF-01 的已核实事实，把来源与待核实项显示在界面上。标明审批为 UI 模拟。无需联网、发送或发布。
+
+交付打开步骤、文件清单和一条可点击走查。展示 Missing、Unknown、待确认和全部，打开 INS-03 原文，预览营销草稿并完成一次模拟退回。逐步指出每个界面选择对应的业务要求。
