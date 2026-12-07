@@ -16,11 +16,19 @@
 
 - 现有输入为 [文档索引](../data/docs_index.csv)、[批准清单](../data/approved_checklist.md)、[内部政策](../data/agency_policy.md)和[工具契约草案](../design/tool_contracts.json)。
 - 从 [起始模块](../agents/class06_checklist.py) 开始。未完成时 CLI 返回 `NOT_IMPLEMENTED`，初始验收红灯属于预期。
-- 用 Coding Agent 从仓库根目录依次运行 [01 盘点](../class06_prompts/01_inspect.txt)、[02 清单工具](../class06_prompts/02_tool.txt)、[03 Runtime 与双轮 Agent Loop](../class06_prompts/03_runtime.txt)、[04 故障与复验](../class06_prompts/04_failure.txt)。每一步先看计划和 Diff，再运行验证。
+
+从仓库根目录依次把以下 Prompt 交给 Coding Agent。每一步先看计划和 Diff，再运行验证。
+
+| Prompt | 本步产出 |
+| --- | --- |
+| [01 盘点](../class06_prompts/01_inspect.txt) | 只读盘点和实现计划，起始代码保持原样。 |
+| [02 清单工具](../class06_prompts/02_tool.txt) | 在 `agents/class06_checklist.py` 实现并独立验证 `list_documents`。 |
+| [03 Runtime 与双轮 Agent Loop](../class06_prompts/03_runtime.txt) | 完成清单 CLI 的成功与拒绝路径，创建 `agents/class06_agent_loop.py` 并通过离线验收。 |
+| [04 故障与复验](../class06_prompts/04_failure.txt) | 完成清单 CLI 的超时重试与故障回归。 |
 
 ## Demo 03 · 将工具结果交回模型
 
-完成清单 CLI 的正常路径后，在自己的学生项目创建 `agents/class06_agent_loop.py`。这个入口复用清单工具和权限检查。Demo 04 仍通过 `agents.class06_checklist` 验证读取超时、非法 JSON 和重试。
+学生项目起始版提供 `agents/class06_checklist.py` 骨架。用 Prompt 03 在自己的学生项目创建 `agents/class06_agent_loop.py`，复用 Prompt 02 的清单工具和本步的权限检查。一份代码同时支持本地 CLI 和下面的双轮验收。
 
 1. **第一轮。** 先检查模拟会话的身份和案件归属，再传入用户问题、已授权的案件 ID 和工具契约。让离线 mock 返回一次 `list_documents` 请求。
 2. **执行与回传。** 校验工具名、JSON 参数和参数中的 `case_id`，读取本地清单。将实际工具结果序列化为 `function_call_output`，保留原来的 `call_id`。将原输入、第一轮输出项与这个回传项一起交给第二轮。
@@ -31,13 +39,14 @@
 ```sh
 python3 -B -m agents.class06_agent_loop --mode offline
 python3 -B -m agents.class06_agent_loop --mode offline --case-id CASE-UNASSIGNED
+python3 -B -m unittest discover -s tests -p class06_agent_loop_acceptance.py -v
 ```
 
 | 场景 | 观察与验收 |
 | --- | --- |
 | 正常案件 | 退出 `0`，Trace 中 `model_turn_started` 有两次，`tool_started` 有一次。检查第二轮实际收到的 `function_call_output`。它的 `call_id` 与第一轮请求相同，解码 `output` 后得到实际清单。最终缺件 ID 恰好为 D05、D06。 |
 | 未分配案件 | 退出 `1`，`error.code` 为 `FORBIDDEN`。Trace 没有 `model_turn_started` 或 `tool_started`。 |
-| 验证第二轮确实使用回传 | 在临时副本中修改 CSV 的缺件状态，再跑一遍。第二轮答案应与新的 `documents.missing` 一致。 |
+| 验证第二轮确实使用回传 | [独立验收](../tests/class06_agent_loop_acceptance.py) 捕获两轮模型请求，比较原 `call_id` 和实际清单。测试只修改临时 CSV，将 D05 改为已收到、D07 改为缺件，第二轮答案应变为 D06、D07。 |
 
 ## Demo 03 · 可选的真实 API 验证
 
@@ -69,4 +78,4 @@ python3 -B -m agents.class06_agent_loop --mode live
 | E10 · 超时 | `python3 -m agents.class06_checklist --scenario source-timeout` | 两次尝试后 `SOURCE_TIMEOUT`，无成功清单。 |
 | 无效调用 | `--scenario invalid-json`、`unknown-tool`、`step-limit` | 分别为 `INVALID_ARGUMENTS`、`UNKNOWN_TOOL`、`STEP_LIMIT`，未启动工具。 |
 
-运行 `python3 -m unittest discover -s tests -v` 验证清单 CLI，再按 Demo 03 的命令验证双轮循环。提交代码、运行说明、成功和失败 Trace，以及一次修复前后的实际证据。在 [AI 协作日志](../journal/ai-work-journal.md) 写明确定性规则和 mock 分别负责什么、自己修了什么、哪些测试尚未执行。
+运行 `python3 -m unittest discover -s tests -v` 验证清单 CLI，并用 Demo 03 的独立验收命令验证双轮循环。提交代码、运行说明、成功和失败 Trace，以及一次修复前后的实际证据。在 [AI 协作日志](../journal/ai-work-journal.md) 写明确定性规则和 mock 分别负责什么、自己修了什么、哪些测试尚未执行。

@@ -4,7 +4,7 @@
 
 ## Class 06
 
-在 Class 05 之后打开 [Class 06 只读 Agent 实验](docs/class06_lab.md)，运行起始模块并完成验收。
+在 Class 05 之后打开 [Class 06 只读 Agent 实验](docs/class06_lab.md)。按顺序完成盘点、清单工具，并在 [Prompt 03](class06_prompts/03_runtime.txt) 创建和验收双轮 Agent Loop。
 
 ## 开始
 
