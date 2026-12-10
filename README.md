@@ -2,6 +2,10 @@
 
 先用本仓库的 [Anderson Realty 练习资料](data/README.md) 完成 Class 05 的产品设计、工作流、系统架构和可交互原型。Class 06 沿用同一案例，把只读清单写成可运行的 Agent。
 
+## Class 07
+
+打开 [Class 07 RAG、Embedding 与 Memory 实验](docs/class07_lab.md)，用同一个案件完成六个 Demo 和独立验收。学生实验可完全离线运行。
+
 ## Class 06
 
 在 Class 05 之后打开 [Class 06 只读 Agent 实验](docs/class06_lab.md)。按顺序完成盘点、清单工具，并在 [Prompt 03](class06_prompts/03_runtime.txt) 创建和验收双轮 Agent Loop。

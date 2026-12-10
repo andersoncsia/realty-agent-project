@@ -1,0 +1,7 @@
+Class 07 Demo 02 · 关键词与 Embedding 排名
+
+你是我的 Coding Agent。先读 docs/class07_lab.md、data/class07/README.md、data/inspection_report.md、agents/class07_retrieval.py 和 agents/class07_lab.py 的 compare 函数。先用自己的话解释 Embedding 的输入、输出和相似度，以及为什么排序后还需要段落 ID。
+
+在同一候选 INS-02、INS-03、INS-04 上跑 compare。记录两个查询各自的匹配词、向量维度、前 3 个分量、排名与分数。回查原文判断命中。把这个对照放在 journal/ai-work-journal.md 的 Class 07 小节。
+
+在不改变课堂基线的前提下，加一条独立测试，模拟去掉英文停用词 the，比较同义改写的词项命中。说明哪些结果来自原文、哪些来自固定向量输入。若使用实时模型，记录实际模型 ID 和结果，不预设哪种方法赢。

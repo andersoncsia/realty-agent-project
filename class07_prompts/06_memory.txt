@@ -1,0 +1,7 @@
+Class 07 Demo 06 · 设计并验收跨会话 Memory
+
+你是我的 Coding Agent。先读 docs/class07_lab.md、data/agency_policy.md 和 agents/class07_lab.py 中的 preference 与 memory。列出作用域、组合主键、允许值、来源、读写时机、当前请求覆盖与清除方式。说明验房事实从哪里读，偏好只能影响什么。
+
+按照 lab 的八条命令，用全新的本机 SQLite 文件依次运行默认、显式保存、A 新会话、B 新会话、临时覆盖、恢复已保存值、清除和回到默认。比较 memory_status、format_source、display、facts 和引用。记录会话 ID 与身份，保持问题与 D02 版本一致。
+
+在独立测试里重复保存并确认组合键只有一行。另写一张首版范围表和一套读写删断言。临时数据库保存在 .class07/，不要把本机状态或凭据放进项目历史。

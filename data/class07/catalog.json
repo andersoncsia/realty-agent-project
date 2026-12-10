@@ -1,0 +1,14 @@
+{
+  "cases": {
+    "CASE-DEMO-001": ["agent-a", "agent-b"],
+    "CASE-DEMO-OTHER": ["agent-b"]
+  },
+  "documents": [
+    {"case_id": "CASE-DEMO-001", "id": "D02", "version": "v1", "file": "inspection_report.md", "format": "sections"},
+    {"case_id": "CASE-DEMO-001", "id": "D03", "version": "v1", "file": "documents/D03.md", "format": "floor_plan"},
+    {"case_id": "CASE-DEMO-OTHER", "id": "X01", "version": "v1", "file": "class07/other_case.md", "format": "document"},
+    {"case_id": "CASE-DEMO-001", "id": "X02", "version": "v1", "file": "class07/restricted_document.md", "format": "document", "readers": ["agent-b"]},
+    {"case_id": "CASE-DEMO-001", "id": "X03", "version": "v1", "file": "class07/conflicting_area.md", "format": "document", "scenario": "conflict"},
+    {"case_id": "CASE-DEMO-001", "id": "X04", "version": "v1", "file": "class07/untrusted_note.md", "format": "document", "scenario": "untrusted-note"}
+  ]
+}

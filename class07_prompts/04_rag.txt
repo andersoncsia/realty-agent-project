@@ -1,0 +1,7 @@
+Class 07 Demo 04 · RAG 的 A/B 对照
+
+你是我的 Coding Agent。先读 docs/class07_lab.md、data/inspection_report.md、agents/class07_lab.py 和 agents/class07_model.py。梳理问题、检索查询、Top-K、发给生成端的原文和返回引用分别在哪里。
+
+运行 rag --retriever vector。核对 A 和 B 的问题相同、A 的证据列表为空、B 的候选被传给生成端。用 source 打开 B 引用，逐条验证位置、未知项和跟进建议。
+
+独立做第二道业务问题，可以从屋顶剩余寿命入手。保存实际 Trace，检查引用支持回答。还要构造一个故障对照，例如候选没有目标段落或找到了段落但拼装漏传。说明首先在哪个字段能发现问题。真实 API 只按 lab 的可选步骤运行，日志标明执行方式。

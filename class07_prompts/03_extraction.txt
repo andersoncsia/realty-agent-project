@@ -1,0 +1,5 @@
+Class 07 Demo 03 · 从验房报告抽取 Findings
+
+你是我的 Coding Agent。先读 docs/class07_lab.md、data/inspection_report.md、data/agency_policy.md，以及 agents/class07_retrieval.py 中的 finding。比较 INS-02 和 INS-03 原句的边界，以及 POL-02 对观察、未知和跟进的要求。
+
+运行 extract。为 observation、uncertainty、follow_up、source_ref 四个字段分别指出支撑原文。用临时数据副本给其中一条 Finding 改一个观察内容，补一条断言证明输出跟随原文。再尝试一个无法识别的段落形状，确保不会生成一个看似成功的 Finding。记录实际验证结果，保持原报告和其他章节可独立使用。

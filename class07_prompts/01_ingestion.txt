@@ -1,0 +1,7 @@
+Class 07 Demo 01 · 文档入库和片段索引
+
+你是我的 Coding Agent。先读 AGENTS.md、docs/class07_lab.md、data/class07/catalog.json、data/docs_index.csv、data/inspection_report.md、data/documents/D03.md、data/property_facts.md 和 agents/class07_retrieval.py。限定在 Anderson Realty 合成用例。
+
+按案例、文档、版本和段落定位梳理从读取、切分到索引快照的输入与输出。先预告你将修改的文件和验收方式，然后运行 index 两次，比较行数与键。用 source 按精确引用回查 INS-03。核对 D03 的库存状态以及面积的核验状态，保留原文里的限定。
+
+请在 tests/test_class07_lab.py 增加一条测试：用临时资料副本改变 D02 的版本，验证默认读取只能打开活动版本。能够观察到反例时先记下反例，再做最小修复。报告实际结果和证据，不要改动原案例、Class 05 或 Class 06 资料。
