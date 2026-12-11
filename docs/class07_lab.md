@@ -8,7 +8,7 @@
 | 用真实句向量快照对比词交集和余弦排序 | P1 | PPT 第 9–18 页 | 无法看到向量表示怎样影响命中 |
 | 比较有无检索的问答，验证引用、缺证据和权限 | P1 | PPT Demo 04、05 和 POL-06 | 无法追踪结论或证明权限有效 |
 | 在本地保存、读取、覆盖和清除一条格式偏好 | P1 | PPT Demo 06 | 无法验证跨会话与同案身份隔离 |
-| 用自己的 API 凭据执行 Embeddings、Responses | P2 可选 | 体验不同模型与真实生成 | 仍可离线验证检索和上下文 |
+| 用自己的 API 凭据现场调用 OpenAI Embeddings 和 Responses | P2 可选 | PPT Demo 02、04 的现场生成路径 | 仍可离线验证检索和上下文 |
 | 混合检索、ANN、重排 | P2 选学 | PPT 第 14–16 页介绍选型 | 三段文本可直接精确比较 |
 | 托管向量服务、自动记忆、跨案件共享、业务写回 | 非目标 | 课堂演示限本地合成数据和只读业务动作 | — |
 
@@ -33,14 +33,16 @@
 
 ## Demo 02、01、03
 
+有 OpenAI 凭据时，按下方「现场生成」步骤运行 Demo 02。以下命令用于离线完成同一组验收。
+
 ```sh
-python3 -B -m agents.class07_lab compare
+python3 -B -m agents.class07_lab compare --mode offline
 python3 -B -m agents.class07_lab index
 python3 -B -m agents.class07_lab index
 python3 -B -m agents.class07_lab extract
 ```
 
-- **02** 输入同一份 D02 中的三个段落，分别跑两个英文查询。检查 `vector_samples` 的维度与前三个分量、`keyword_top_2[].matching_terms`、`vector_top_2[].score`。在原报告找到目标段落，比较它在各结果中的位置。关键词基线统计不同词的交集，向量方法使用全部 512 维重新打分。两列分数的单位不同。
+- **02** 输入同一份 D02 中的三个段落，分别跑两个英文查询。检查 `embedding_model`、`vector_samples` 的维度与前三个分量、`keyword_top_2[].matching_terms`、`vector_top_2[].score`。在原报告找到目标段落，比较它在各结果中的位置。关键词基线统计不同词的交集，向量方法使用完整向量计算余弦分数。512 维是离线 Apple 快照的规格。现场生成时记录实际返回的维度。
 - **01** 两次导入的 `count`、定位键和 `.class07/index.jsonl` 中的行数应一致。检查每条记录的案件、来源版本与原文。对照 `docs_index.csv`、D03 原文和 PF-02，检查收到状态和面积核验状态。
 - **03** 逐项比对 `observation`、`uncertainty`、`follow_up` 和 `source_ref`。试着改变一份临时资料的句子，验证字段随原文变化。离线抽取只支持本课的两种报告段落格式。
 
@@ -49,7 +51,7 @@ python3 -B -m agents.class07_lab extract
 ## Demo 04、05
 
 ```sh
-python3 -B -m agents.class07_lab rag --retriever vector
+python3 -B -m agents.class07_lab rag --mode offline --retriever vector
 python3 -B -m agents.class07_lab source --source-ref 'D02 / INS-03 / v1'
 python3 -B -m agents.class07_lab rag --topic roof
 python3 -B -m agents.class07_lab boundaries
@@ -61,16 +63,18 @@ python3 -B -m agents.class07_lab source --source-ref 'X02 / body / v1'
 - **05** 比较 `empty_retrieval` 与 `insufficient_evidence` 的证据列表。前者候选为空，后者有相关段落但没有所问的化验结果。检查两个失败命令的错误码分别为 `FORBIDDEN` 和 `SOURCE_NOT_AVAILABLE`，并检查正常模型输入中没有其他案件或受限资料的标记。
 - 检查 `area` 是否保留两个冲突来源且 `verified_value` 为空。检查 `untrusted_note` 的候选里确实有合成段落 X04，同时业务动作列表为空。离线模式用于验证边界和对比输出，不能据此给真实模型的防护能力打分。
 
-### 可选的真实 API
+### 现场生成使用 OpenAI
 
-在本机按安全方式设置 `OPENAI_API_KEY`，并将 `OPENAI_EMBEDDING_MODEL`、`OPENAI_MODEL` 设为自己账户可用的模型 ID。只使用课堂合成资料。命令会进行实际 API 调用。
+在本机按安全方式设置 `OPENAI_API_KEY`。设置 `OPENAI_EMBEDDING_MODEL=text-embedding-3-small` 后，运行第一条命令完成 Demo 02。运行 Demo 04 前，再将 `OPENAI_MODEL` 设为自己账户可用的 Responses 模型 ID。只使用课堂合成资料。
 
 ```sh
 python3 -B -m agents.class07_lab compare --mode live
 python3 -B -m agents.class07_lab rag --mode live --retriever vector
 ```
 
-第一条调用 Embeddings API。第二条分别给同一 Responses 模型发出 A、B 两个独立请求，B 使用实际检索返回的原文。程序核验引用是否属于本轮证据，学生仍需核对每个结论是否受引用支持。没有凭据或现场服务不可用时直接运行离线命令，在日志里区分「真实向量快照重算」「离线规则问答」「在线 API 实跑」。
+第一条调用 OpenAI Embeddings API，给三个报告片段和两条查询生成新向量，再在本地计算排序。第二条分别给同一 Responses 模型发出 A、B 两个独立请求。B 使用同一 OpenAI Embedding 模型重新编码报告片段和检索查询，再使用命中的原文。程序核验引用是否属于本轮证据，学生仍需核对每个结论是否受引用支持。
+
+没有凭据或现场服务不可用时，使用上面的离线命令。离线命令读取课前保存的 Apple 向量快照并重新排序。在日志里区分「OpenAI 现场生成」和「离线快照」，记录实际模型和结果。
 
 ## Demo 06
 
