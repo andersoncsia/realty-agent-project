@@ -14,7 +14,7 @@ export function DemoBar({ member, members, today }: Props) {
   };
   return (
     <div className="demobar">
-      <span className="note">Demo with fictional data. Don’t add real client documents.{error && ` ${error}`}</span>
+      <span className="note">Demo with fictional data. Don’t add real client documents or emails.{error && ` ${error}`}</span>
       <label>Viewing as
         <select value={member} onChange={(e) => send({ member: e.target.value })}>
           {members.map((m) => <option key={m.key} value={m.key}>{m.name}</option>)}
@@ -24,7 +24,7 @@ export function DemoBar({ member, members, today }: Props) {
         <input type="date" key={today} defaultValue={today} onChange={(e) => e.target.value && send({ today: e.target.value })} />
       </label>
       <button onClick={() => {
-        if (confirm('Reset the demo? Uploaded documents and confirmed deadlines will be removed.'))
+        if (confirm('Reset the demo? Uploaded documents, confirmed deadlines, new emails and replies will be removed.'))
           send({ reset: true }).then(() => router.push('/'));
       }}>Reset demo</button>
     </div>

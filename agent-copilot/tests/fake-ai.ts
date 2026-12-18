@@ -1,8 +1,9 @@
 // TEST ONLY. Starts the app on port 3100 against a stand-in for the OpenAI API that returns prepared answers
-// for the sample contracts. It checks that the workflow works. It says nothing about how well the real model reads.
+// for the sample contracts, and simple rule-based ones for emails. It checks that the workflow works. It says nothing about how well the real model reads.
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import type { Draft, Triage } from '../src/lib/email-schema.ts';
 import type { Extraction } from '../src/lib/extraction-schema.ts';
 
 const after = (kind: Extraction['deadlines'][number]['kind'], days: number, quote: string, page: number, unit: 'calendar' | 'business' = 'calendar') =>
@@ -37,11 +38,23 @@ const ANSWERS: Record<string, Extraction> = {
 };
 const byContent = new Map(Object.entries(ANSWERS).map(([file, answer]) => [readFileSync(`demo-contracts/${file}`).toString('base64'), answer]));
 
+/** Emails: "needs a reply" if there is a question mark; the draft uses the first fact and leaves one gap. */
+function answerEmail(task: string, text: string): Triage | Draft {
+  const context = JSON.parse(text);
+  if (task === 'email_triage')
+    return { deal: context.deals[0].ref, needs_reply: context.conversation.at(-1).text.includes('?'), is_urgent: false, progress: [] };
+  return { needs_you: null, segments: [
+    { type: 'text', value: 'Test reply. ' }, ...(context.facts.length ? [{ type: 'fact' as const, value: 'F1' }] : []),
+    { type: 'text', value: ' Still to come: ' }, { type: 'placeholder', value: 'missing detail' },
+  ] };
+}
+
 const server = createServer(async (req, res) => {
   let raw = '';
   for await (const chunk of req) raw += chunk;
   const body = JSON.parse(raw);
-  const answer = byContent.get(body.input[0].content[0].file_data.split('base64,')[1]);
+  const [first] = body.input[0].content;
+  const answer = first.type === 'input_file' ? byContent.get(first.file_data.split('base64,')[1]) : answerEmail(body.text.format.name, first.text);
   await new Promise((r) => setTimeout(r, 1500));
   res.writeHead(answer ? 200 : 400, { 'content-type': 'application/json' });
   res.end(JSON.stringify(answer

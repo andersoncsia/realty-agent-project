@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { CONTRACT_PROMPT_VERSION, extractContract } from './ai.ts';
+import { CONTRACT_PROMPT_VERSION, extractContract, type AiRun } from './ai.ts';
 import { filePath, type Db } from './db.ts';
 import { saveExtraction } from './documents.ts';
 import { pdfPages } from './pdf.ts';
@@ -10,11 +10,8 @@ export async function runExtraction(db: Db, documentId: string): Promise<void> {
     const pdf = await readFile(filePath(documentId));
     const pages = await pdfPages(pdf);
     const result = await extractContract(pdf);
-    await db.query(
-      `insert into ai_runs (task, model, prompt_version, input_tokens, output_tokens, latency_ms, outcome)
-       values ('contract', $1, $2, $3, $4, $5, $6)`,
-      [result.run.model, CONTRACT_PROMPT_VERSION, result.run.input_tokens, result.run.output_tokens, result.run.latency_ms, result.run.outcome]);
-    if (result.ok) await saveExtraction(db, documentId, result.extraction, pages);
+    await logRun(db, 'contract', CONTRACT_PROMPT_VERSION, result.run);
+    if (result.ok) await saveExtraction(db, documentId, result.value, pages);
     else await fail(db, documentId, result.code);
   } catch (e) {
     console.error(`extraction of ${documentId} failed`, e);
@@ -24,3 +21,8 @@ export async function runExtraction(db: Db, documentId: string): Promise<void> {
 
 const fail = (db: Db, id: string, code: string) =>
   db.query(`update documents set status = 'failed', error_code = $2 where id = $1`, [id, code]);
+
+export const logRun = (db: Db, task: string, promptVersion: string, run: AiRun) =>
+  db.query(
+    `insert into ai_runs (task, model, prompt_version, input_tokens, output_tokens, latency_ms, outcome) values ($1,$2,$3,$4,$5,$6,$7)`,
+    [task, run.model, promptVersion, run.input_tokens, run.output_tokens, run.latency_ms, run.outcome]);

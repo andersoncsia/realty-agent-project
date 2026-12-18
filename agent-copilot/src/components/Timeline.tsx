@@ -26,7 +26,7 @@ export function Timeline({ dealId, milestones, today }: { dealId: string; milest
               <div className="grow">
                 <div className="strong">{m.label}</div>
                 <div className="small muted">
-                  {m.status === 'done' ? `Done ${formatDate(m.completed_on!, false)}` : m.status === 'waived' ? 'Waived' : m.source}
+                  {m.status === 'done' ? `Done ${formatDate(m.completed_on!, false)} · ${m.source}` : m.status === 'waived' ? 'Waived' : m.source}
                 </div>
               </div>
               <div className={`when num${soon ? ' soon' : ''}`}>

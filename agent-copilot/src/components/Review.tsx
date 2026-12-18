@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { formatDate } from '../lib/dates.ts';
 import type { Proposal } from '../lib/documents.ts';
 import type { DocumentRow } from '../lib/queries.ts';
-import { call, messageFor } from './client-api.ts';
+import { call } from './client-api.ts';
+import { messageFor } from './messages.ts';
 
 type Data = { document: DocumentRow; proposals: Proposal[] };
 type Value = Proposal['value'];

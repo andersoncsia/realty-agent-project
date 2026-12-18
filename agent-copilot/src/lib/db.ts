@@ -1,4 +1,5 @@
 import { PGlite, type Transaction } from '@electric-sql/pglite';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { seed } from './seed.ts';
@@ -16,8 +17,12 @@ export async function createDb(dir?: string): Promise<Db> {
     // dates stay as the ISO text Postgres returns; bigint columns here are well within the safe range
     parsers: { 1082: (v) => v, 20: (v) => Number(v) },
   });
-  const { rows } = await db.query(`select 1 from information_schema.tables where table_name = 'demo_state'`);
-  if (!rows.length) await db.exec(readFileSync(path.join(process.cwd(), 'db/schema.sql'), 'utf8'));
+  // The demo holds only made-up data, so a changed schema means starting over instead of migrating.
+  const schema = readFileSync(path.join(process.cwd(), 'db/schema.sql'), 'utf8');
+  const version = createHash('sha256').update(schema).digest('hex');
+  const { rows } = await db.query<{ v: string | null }>(`select obj_description('public'::regnamespace) as v`);
+  if (rows[0].v !== version)
+    await db.exec(`drop schema public cascade; create schema public; ${schema}; comment on schema public is '${version}'`);
   return db;
 }
 

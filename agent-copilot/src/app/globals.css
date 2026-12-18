@@ -10,7 +10,7 @@ ul, ol { list-style: none; }
 h1 { font: 600 28px/1.2 var(--font-head), sans-serif; letter-spacing: -0.01em; }
 h2 { font-size: 16px; font-weight: 600; }
 a { color: var(--green); } a:hover { color: var(--green-dark); }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .muted { color: var(--muted); } .small { font-size: 13px; } .strong { font-weight: 600; }
 .num { font-variant-numeric: tabular-nums; }
@@ -77,6 +77,47 @@ tbody tr:last-child > * { border-bottom: 0; }
 .timeline .when.soon { color: var(--red); }
 .timeline .tools { display: flex; gap: 8px; align-items: center; flex-basis: 100%; }
 
+.side nav a .chip { margin-left: auto; }
+.tag { padding: 2px 8px; border-radius: 6px; font-size: 12px; background: var(--line-soft); color: #3F4349; }
+.grow { flex: 1 1 240px; min-width: 0; }
+
+.inbox { flex: 1; display: grid; grid-template-columns: minmax(300px, 400px) minmax(0, 1fr); }
+.mail-list { background: var(--surface); border-right: 1px solid var(--line); }
+.mail-head { padding: 24px 20px 14px; } .mail-head h1 { font-size: 24px; } .mail-head .head { align-items: center; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.tabs a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 999px; font-size: 13px; color: var(--ink); text-decoration: none; }
+.tabs a:hover { background: var(--line-soft); } .tabs a[aria-current] { background: var(--ink); border-color: var(--ink); color: #FFFFFF; font-weight: 600; }
+.mail { display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-top: 1px solid var(--line-soft); color: var(--ink); text-decoration: none; }
+.mail:hover { background: #FAF9F6; color: var(--ink); } .mail[aria-current] { background: #F2F7F4; box-shadow: inset 3px 0 0 var(--green); }
+.mail-top { display: flex; justify-content: space-between; gap: 8px; } .mail .actions { margin-top: 4px; }
+.thread { padding: 24px 32px 56px; display: flex; flex-direction: column; gap: 16px; max-width: 860px; min-width: 0; }
+.back { display: none; }
+.email { padding: 14px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.email.outbound { background: var(--green-soft); border-color: #B9CFC6; margin-left: 32px; }
+.email p { margin-top: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.facts { padding: 12px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 13px; }
+.facts li { margin-top: 4px; } .facts li::before { content: '✓ '; color: var(--green); font-weight: 600; }
+.draft { border: 1px solid var(--green); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.draft.busy { display: flex; align-items: center; gap: 14px; padding: 20px; border-color: var(--line); }
+.draft header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px 8px 20px; background: var(--green-soft); color: var(--green-dark); }
+.draft textarea { display: block; width: 100%; padding: 16px 20px; border: 0; resize: none; line-height: 1.6; background: none; }
+.draft textarea:focus-visible { outline-offset: -2px; }
+.draft footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 20px; border-top: 1px solid var(--line); }
+.draft-body { padding: 16px 20px; }
+.gap { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; padding: 10px 20px; background: var(--amber-soft); border-top: 1px solid var(--amber-line); }
+.gap .field { display: block; width: 100%; margin-top: 4px; } .gap .strong { color: var(--amber); }
+.progress-strip { display: flex; flex-direction: column; border: 1px solid var(--amber-line); border-radius: 12px; background: var(--surface); }
+.news { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 20px; } .news + .news { border-top: 1px solid var(--line-soft); }
+.news blockquote { margin: 4px 0 0; color: #3F4349; font-style: italic; } .news blockquote span { font-style: normal; }
+.link-deal { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.check { display: flex; align-items: center; gap: 8px; } details summary { cursor: pointer; color: var(--muted); } details[open] summary { margin-bottom: 10px; }
+dialog { width: min(560px, calc(100vw - 32px)); padding: 20px 24px 24px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); }
+dialog::backdrop { background: rgb(26 28 31 / .45); }
+.scripts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 20px; }
+.script { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); text-align: left; cursor: pointer; }
+.script:hover { background: var(--line-soft); }
+dialog form { display: flex; flex-direction: column; align-items: stretch; gap: 10px; } dialog form .field { display: block; width: 100%; margin-top: 4px; } dialog textarea.field { padding: 8px 10px; }
+
 .review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .pdf { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 8px; }
 .pdf iframe { width: 100%; height: calc(100dvh - 130px); min-height: 480px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
@@ -107,4 +148,10 @@ tbody tr:last-child > * { border-bottom: 0; }
   .row.deadline { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
   .row.deadline > :nth-child(2) { grid-row: 2; grid-column: 1 / -1; }
   .timeline .when { text-align: left; }
+  .inbox { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .inbox.open .mail-list, .inbox:not(.open) .thread { display: none; }
+  .mail-list { border-right: 0; } .thread { padding: 12px 16px 40px; } .email.outbound { margin-left: 16px; }
+  .back { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
+  .tabs a { min-height: 44px; } .scripts { grid-template-columns: 1fr; }
+  .draft textarea, .gap .field, dialog .field { font-size: 16px; }
 }

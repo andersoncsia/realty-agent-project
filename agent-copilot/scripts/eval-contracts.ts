@@ -22,7 +22,7 @@ for (const e of expected) {
   const before = e.after ? timelines.get(e.after) : undefined;
   if (e.after && !before) { console.log(`  FAIL  needs ${e.after} first`); failures++; continue; }
   const pages = await pdfPages(pdf);
-  const proposals = buildProposals(result.extraction,
+  const proposals = buildProposals(result.value,
     { acceptance_date: before?.acceptance ?? null, purchase_price_cents: null }, before?.milestones ?? [], []);
   const check = (name: string, want: unknown, got: unknown) => {
     const ok = want === got;
@@ -47,7 +47,7 @@ for (const e of expected) {
       status: 'pending', completed_on: null, source: e.file,
     })),
   });
-  report.push({ file: e.file, run: result.run, extraction: result.extraction });
+  report.push({ file: e.file, run: result.run, extraction: result.value });
 }
 
 mkdirSync('eval-results', { recursive: true });
