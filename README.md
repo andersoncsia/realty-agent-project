@@ -2,6 +2,10 @@
 
 先用本仓库的 [Anderson Realty 练习资料](data/README.md) 完成 Class 05 的产品设计、工作流、系统架构和可交互原型。Class 06 沿用同一案例，把只读清单写成可运行的 Agent。
 
+## Agent Copilot Demo
+
+[`agent-copilot/`](agent-copilot/README.md) 是一个可运行的独立 Demo：AI 读取虚构的购房合同，经人逐项确认后生成截止日时间线。启动命令、操作步骤和截图见该目录的 README。所有数据均为虚构。
+
 ## Class 07
 
 打开 [Class 07 RAG、Embedding 与 Memory 实验](docs/class07_lab.md)，用同一个案件完成六个 Demo 和独立验收。学生实验可完全离线运行。

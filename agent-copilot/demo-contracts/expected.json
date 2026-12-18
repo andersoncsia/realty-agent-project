@@ -1,0 +1,39 @@
+[
+  {
+    "file": "1842-alder-purchase-agreement.pdf",
+    "acceptance_date": "2026-11-28",
+    "purchase_price_cents": 148500000,
+    "deadlines": {
+      "deposit_due": "2026-12-02",
+      "seller_disclosures": "2026-12-05",
+      "investigation_contingency": "2026-12-15",
+      "appraisal_contingency": "2026-12-15",
+      "loan_contingency": "2026-12-15",
+      "final_walkthrough": "2026-12-24",
+      "close_of_escrow": "2026-12-29"
+    },
+    "parties": { "lender": "Tom Reyes", "escrow": "Lisa Park", "other_agent": "Dana Whitfield" }
+  },
+  {
+    "file": "1842-alder-addendum-1.pdf",
+    "after": "1842-alder-purchase-agreement.pdf",
+    "deadlines": { "close_of_escrow": "2026-12-28", "final_walkthrough": "2026-12-23" },
+    "parties": {}
+  },
+  {
+    "file": "2210-mariposa-purchase-agreement.pdf",
+    "acceptance_date": "2026-12-07",
+    "purchase_price_cents": 119000000,
+    "deadlines": {
+      "deposit_due": "2026-12-10",
+      "seller_disclosures": "2026-12-14",
+      "investigation_contingency": "2026-12-19",
+      "loan_contingency": "2026-12-28",
+      "final_walkthrough": "2027-01-04",
+      "close_of_escrow": "2027-01-06",
+      "custom": "2026-12-27"
+    },
+    "absent": ["appraisal_contingency"],
+    "parties": { "lender": "Carl Jensen", "escrow": "Nina Rossi", "other_agent": "Beatriz Alves" }
+  }
+]
